@@ -23,9 +23,9 @@ glibc の日本語ロケール ja_JP.UTF-8。本家の `getlocale.tcz` と同じ
 - `build.sh`：`glibc_i18n_locale` の `charmaps/UTF-8.gz` を展開し、`glibc_apps` の `localedef -c -i ja_JP -f UTF-8` で `$PKG/usr/lib/locale/ja_JP.UTF-8/` に出力。`ja_JP.utf8` はそこへのシンボリックリンク
 - 使い方：ブートオプション `lang=ja_JP.UTF-8`
 
-### tcjp-fonts.tcz（約2.2MB）
-日本語 TrueType フォント M PLUS 1p（Regular / Bold、SIL OFL 1.1）と fontconfig 設定。
-- 中身：`/usr/local/share/fonts/mplus1p/`（`build.sh` が google/fonts から取得して入れる。ライセンス文 `OFL.txt` 付き）、`/usr/local/etc/fonts/conf.d/65-tcjp.conf`（sans-serif・serif・monospace で M PLUS 1p を優先）
+### tcjp-fonts.tcz（約4MB）
+日本語 TrueType フォント M PLUS 1p（Regular / Bold）と等幅の M PLUS 1 Code（可変フォント）、fontconfig 設定。どちらも SIL OFL 1.1。
+- 中身：`/usr/local/share/fonts/mplus1p/`（`build.sh` が google/fonts から取得して入れる。ライセンス文 `OFL.txt` 付き）、`/usr/local/etc/fonts/conf.d/65-tcjp.conf`（sans-serif・serif は M PLUS 1p、monospace は M PLUS 1 Code を優先）
 - 依存：fontconfig.tcz
 - 本家の `notocjk-regular-fonts-ttc.tcz` は 37MB あり、TinyCore の ISO（約25MB）には大きすぎるため使っていません
 
@@ -40,9 +40,10 @@ SKK 辞書 SKK-JISYO.M（GPL-2.0-or-later、skk-dev/dict）。
 
 読み込み時スクリプト `/usr/local/tce.installed/tcjp-setup`（root で実行）：
 1. ホームに `~/.uim`（SKK の設定）と `~/.X.d/tcjp-im`（X 起動時に `uim-xim` を起動）を置く。**既にあるファイルは上書きしない**
-2. `~/.Xdefaults` に URxvt の設定（M PLUS 1p、uim）が無ければ追記
+2. `~/.Xdefaults` に URxvt の設定（M PLUS 1 Code、uim）が無ければ追記
 3. FLTK アプリ（本家の Xprogs・flwm は Xft なし）のために、X の `fonts.dir` の Unicode「misc-fixed」を M+ ビットマップ（`mplus-fonts.tcz`、漢字あり）に差し替える
-4. `fc-cache` をバックグラウンドで実行
+4. X の `ja_JP.UTF-8/XLC_LOCALE`（libX11.tcz。JIS X 0208 のフォントを探すが Tiny Core には無く、XIM の変換中の文字が化ける）を `en_US.UTF-8` のもの（ISO10646-1 のフォントを使う）に置き換える
+5. `fc-cache` をバックグラウンドで実行
 
 言語は変えません（ブートオプション `lang=` で決めます）。本家 TinyCore に後から入れるときは：
 

@@ -21,6 +21,11 @@ for t in $(cat "$J/tcz/builder.lst"); do
 done
 command -v localedef mksquashfs mkisofs
 
+step "core.gz の部品の版（ソース一覧 config/sources.txt の確認用）"
+for c in "udevadm --version" "sudo -V" "zsync -V" "pccardctl -V" "bcrypt -v" "busybox"; do
+	echo "\$ $c: $($c 2>&1 | head -1)"
+done
+
 step "tcjp 拡張を作る: $EXTS"
 for n in $EXTS; do
 	E=$J/ext/$n

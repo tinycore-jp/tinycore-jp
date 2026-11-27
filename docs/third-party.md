@@ -24,6 +24,7 @@ The ISO contains upstream Tiny Core Linux 17.1 plus the components below.
 | --- | --- | --- | --- | --- |
 | tcjp-locale | ja_JP.UTF-8 ロケール（glibc の locales/ja_JP から生成） | GNU C Library contributors | LGPL-2.1（ロケールデータ） | glibc_i18n_locale.tcz |
 | tcjp-fonts | M PLUS 1p Regular / Bold | M+ FONTS PROJECT（Coji Morishita） | SIL Open Font License 1.1（`OFL.txt` 同梱） | https://github.com/google/fonts/tree/main/ofl/mplus1p |
+| tcjp-fonts | M PLUS 1 Code（可変フォント） | M+ FONTS PROJECT | SIL Open Font License 1.1（`OFL.txt` 同梱） | https://github.com/google/fonts/tree/main/ofl/mplus1code |
 | tcjp-skk-jisyo | SKK-JISYO.M | SKK Development Team | GPL-2.0-or-later（辞書ファイルの先頭に記載） | https://github.com/skk-dev/dict |
 | tcjp-setup | 設定スクリプト | Tiny Core Linux Japanese Edition | GPL-2.0 | このリポジトリ |
 

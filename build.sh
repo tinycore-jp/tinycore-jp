@@ -18,19 +18,19 @@ TCVER=17.1                 # 本家のリリース
 TCX=17.x
 ARCH=x86
 TCJPVER=${TCJPVER:-0.1-alpha}
-BOOTCODES="lang=ja_JP.UTF-8 kmap=qwerty/jp106 tz=JST-9"
+BOOTCODES="lang=ja_JP.UTF-8 kmap=qwerty/jp106 tz=JST-9 noutc"
 SITE=${SITE:-"https://github.com/tinycore-jp/tinycore-jp"}
 MIRROR=${MIRROR:-http://tinycorelinux.net}
 BASE=$MIRROR/$TCX/$ARCH
 QEMU=${QEMU:-"/c/Program Files/qemu/qemu-system-i386.exe"}
 VMMEM=${VMMEM:-1024}
-EXTS="tcjp-locale tcjp-fonts tcjp-skk-jisyo tcjp-setup"   # 作る順（tcjp-setup が他に依存）
+EXTS="tcjp-locale tcjp-fonts tcjp-skk-jisyo tcjp-fltk-xft tcjp-setup"   # 作る順（tcjp-setup が他に依存）
 ISONAME=TinyCore-$TCVER-ja.iso
 VOLID=TinyCore-ja
 
 CACHE=cache; WORK=work; OUT=out
 mkdir -p "$CACHE/tcz" "$OUT"
-rm -rf "$WORK"; mkdir -p "$WORK/in/tcz/builder" "$WORK/in/tcz/payload" "$WORK/jobfs/opt"
+rm -rf "$WORK"; mkdir -p "$WORK/in/tcz/builder" "$WORK/in/tcz/payload" "$WORK/in/tcz/extract" "$WORK/jobfs/opt"
 
 fetch() { # url dest  (キャッシュがあれば再取得しない)
   [ -s "$2" ] || { echo "  download: ${1##*/}"; curl -fsSL --retry 3 -o "$2.part" "$1" && mv "$2.part" "$2"; }
@@ -78,16 +78,22 @@ getall() { # dir names...
 : > "$WORK/in/tcz/payload.lst"; : > "$WORK/in/tcz/builder.lst"
 getall "$WORK/in/tcz/payload" "${payload[@]}"
 getall "$WORK/in/tcz/builder" "${builder[@]}"
+: > "$WORK/in/tcz/extract.lst"
+getall "$WORK/in/tcz/extract" $(strip config/extract.txt | awk '{print $1".tcz"}')
 
 echo "== 4. フォントと SKK 辞書"
 GF=https://github.com/google/fonts/raw/main/ofl/mplus1p
 fetch "$GF/MPLUS1p-Regular.ttf" "$CACHE/MPLUS1p-Regular.ttf"
 fetch "$GF/MPLUS1p-Bold.ttf" "$CACHE/MPLUS1p-Bold.ttf"
+fetch "https://github.com/google/fonts/raw/main/ofl/mplus1code/MPLUS1Code%5Bwght%5D.ttf" "$CACHE/MPLUS1Code-wght.ttf"   # 等幅（urxvt 用）
+fetch "https://github.com/google/fonts/raw/main/ofl/mplus1code/OFL.txt" "$CACHE/MPLUS1Code-OFL.txt"
 fetch "$GF/OFL.txt" "$CACHE/MPLUS1p-OFL.txt"
 fetch https://github.com/skk-dev/dict/raw/master/SKK-JISYO.M "$CACHE/SKK-JISYO.M"
 cp -r ext "$WORK/in/ext"
 F=$WORK/in/ext/tcjp-fonts/files/usr/local/share/fonts/mplus1p; mkdir -p "$F"
 cp "$CACHE/MPLUS1p-Regular.ttf" "$CACHE/MPLUS1p-Bold.ttf" "$F/"; cp "$CACHE/MPLUS1p-OFL.txt" "$F/OFL.txt"
+C=$WORK/in/ext/tcjp-fonts/files/usr/local/share/fonts/mplus1code; mkdir -p "$C"
+cp "$CACHE/MPLUS1Code-wght.ttf" "$C/MPLUS1Code-Variable.ttf"; cp "$CACHE/MPLUS1Code-OFL.txt" "$C/OFL.txt"
 mkdir -p "$WORK/in/ext/tcjp-skk-jisyo/files/usr/local/share/skk"
 cp "$CACHE/SKK-JISYO.M" "$WORK/in/ext/tcjp-skk-jisyo/files/usr/local/share/skk/"
 
@@ -121,8 +127,15 @@ timeout 3600 "$QEMU" -m "$VMMEM" -no-reboot -display none -monitor none \
 grep -a -q 'TCJP-RESULT: OK' "$WORK/vm.log" || { echo "VM でのビルドに失敗しました。$WORK/vm.log を見てください"; tail -40 "$WORK/vm.log"; exit 1; }
 
 echo "== 7. 結果を取り出す"
-rm -rf "$OUT"; mkdir -p "$OUT"
-tar -xf "$WORK/output.img" -C "$OUT"
-(cd "$OUT" && md5sum -c "$ISONAME.md5.txt")
+# いったん out.new に出し、out/ を丸ごと入れ替える（out/ の ISO を QEMU などで開いていると入れ替えに失敗するので、そのときは out.new に残す）
+rm -rf "$OUT.new" "$OUT.old"; mkdir -p "$OUT.new"
+tar -xf "$WORK/output.img" -C "$OUT.new"
+(cd "$OUT.new" && md5sum -c "$ISONAME.md5.txt")
+if [ ! -e "$OUT" ] || mv "$OUT" "$OUT.old" 2>/dev/null; then
+  mv "$OUT.new" "$OUT"; rm -rf "$OUT.old"
+else
+  echo "注意: $OUT/ が使用中（ISO を開いているプログラムがある）なので、新しい結果は $OUT.new/ に置きました"
+  OUT=$OUT.new
+fi
 ls -l "$OUT" "$OUT/tcz"
 echo "完了: $OUT/$ISONAME"

@@ -1,0 +1,80 @@
+# ISO に入れた部品のソース一覧（tools/collect-sources.sh が読む）
+# 書式:  <まとまり>  <種類>  <場所>  [保存名]
+#   種類 url  : そのファイルを取得
+#   種類 dir  : 本家ミラーのフォルダの中のファイルを全部取得（サブフォルダは除く）
+#   種類 git  : GitHub の owner/repo の、取得時点の既定ブランチの最新コミットを tar.gz で取得
+#   種類 local: このPCにあるファイル（build.sh の cache/ など。src/ からの相対パス）
+# まとまり: kernel / core / ext  → Releases に付ける tar の単位
+# 版は TinyCore 17.1 の各 .tcz.info・core.gz の中身・本家の compile スクリプトで確認したもの
+
+TC=http://tinycorelinux.net
+
+## カーネル（vmlinuz と modules）
+kernel url  $TC/17.x/x86/release/src/kernel/linux-6.18.35-patched.tar.xz
+kernel url  $TC/17.x/x86/release/src/kernel/linux-6.18.35/config-6.18.35-tinycore
+kernel dir  $TC/17.x/x86/release/src/kernel/linux-6.18.35/6.18.35-patches/
+
+## core.gz
+core   dir  $TC/15.x/x86/release/src/busybox/                         # BusyBox 1.36.1（17.1 の core.gz と同じ版）
+core   git  tinycorelinux/Core-scripts                                 # tc-config・tce-load などのスクリプト
+core   url  $TC/17.x/x86/release/src/toolchain/compile_tc17_x86        # core のビルド手順
+core   url  $TC/17.x/x86/release/src/toolchain/glibc-2.42.tar.xz
+core   url  $TC/17.x/x86/release/src/toolchain/glibc-2.42-fhs-1.patch
+core   url  $TC/17.x/x86/release/src/toolchain/glibc-2.42-upstream_fixes-1.patch
+core   url  $TC/17.x/x86/release/src/toolchain/glibc_Os.patch
+core   url  $TC/17.x/x86/release/src/toolchain/gcc-15.2.0.tar.xz      # libgcc_s・libstdc++
+core   url  $TC/17.x/x86/release/src/toolchain/e2fsprogs-1.47.3.tar.gz
+core   url  $TC/17.x/x86/release/src/toolchain/util-linux-2.41.2.tar.xz
+core   url  https://zlib.net/fossils/zlib-1.3.1.tar.gz
+core   url  https://github.com/besser82/libxcrypt/releases/download/v4.5.2/libxcrypt-4.5.2.tar.xz
+# TODO（版の確認待ち。core.gz に入っているが版の文字列が見つからない）:
+#   udev（udevd・udevadm）、sudo（1.7.8p1 らしい）、sysfsutils（libsysfs.so.2.0.1）、pcmciautils（pccardctl）、bcrypt、zsync（0.6.x）
+
+## cde（本家 TinyCore 17.1 に入っている拡張）
+ext    dir  $TC/16.x/x86/tcz/src/fltk-1.3/                             # fltk-1.3 1.3.11 とパッチ
+ext    git  tinycorelinux/flwm
+ext    url  $TC/16.x/x86/tcz/src/flwm/compile_flwm
+ext    git  tinycorelinux/fltk_projects                                # Xprogs（本家 GUI ツール）
+ext    git  tinycorelinux/tinyx                                        # Xvesa
+ext    dir  $TC/5.x/x86/tcz/src/aterm/                                 # aterm 1.0.1（パッチ済み）
+ext    url  https://downloads.sourceforge.net/project/enlightenment/imlib2-src/1.7.5/imlib2-1.7.5.tar.xz
+ext    url  https://download.savannah.gnu.org/releases/freetype/freetype-2.11.1.tar.xz
+ext    url  https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.0.0/libjpeg-turbo-3.0.0.tar.gz
+ext    dir  $TC/16.x/x86/tcz/src/libpng/                               # libpng 1.6.50
+ext    url  https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libICE-1.1.2.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libSM-1.2.6.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libX11-1.8.12.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXau-1.0.12.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libxcb-1.17.0.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXcursor-1.2.3.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXdmcp-1.1.5.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXext-1.3.7.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXfixes-6.0.2.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXmu-1.3.0.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXmu-1.3.0_32bit.patch
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXrender-0.9.12.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXt-1.3.1.tar.xz
+ext    url  $TC/17.x/x86/tcz/src/xorg/libfontenc-1.1.8.tar.xz
+ext    url  https://www.x.org/releases/individual/lib/libXfont-1.5.2.tar.bz2
+# TODO: wbar 2.3.0（本家のパッチ入り。元の配布元 code.google.com は閉鎖）、Xlibs.tcz の中身、base-locale の .po
+
+## ISO に足した本家の拡張
+ext    dir  $TC/16.x/x86/tcz/src/uim/                                  # uim 1.9.6
+ext    url  http://dist.schmorp.de/rxvt-unicode/Attic/rxvt-unicode-9.31.tar.bz2
+ext    url  http://dist.schmorp.de/libptytty/libptytty-2.0.tar.gz      # rxvt.tcz の libptytty
+ext    url  $TC/10.x/x86/tcz/src/fontconfig/fontconfig-2.13.1.tar.bz2
+ext    url  $TC/17.x/x86/tcz/src/xorg/libXft-2.3.9.tar.xz
+ext    url  $TC/17.x/x86/release/src/toolchain/expat-2.7.3.tar.xz      # expat2
+ext    url  https://mirrors.edge.kernel.org/pub/linux/utils/kbd/kbd-1.15.2.tar.gz   # kmaps 1.15.2
+ext    local ../archive/tinycore-jp-55908/tinycore-ja-source-4.5.2.tar.gz          # mplus-fonts（本家のソースもこれ）
+ext    url  $TC/16.x/x86/tcz/src/mplus-fonts/build-dep-mplus
+# glibc_gconv は core の glibc と同じ
+
+## 自作の拡張に入れたもの
+ext    local cache/MPLUS1p-Regular.ttf
+ext    local cache/MPLUS1p-Bold.ttf
+ext    local cache/MPLUS1p-OFL.txt
+ext    local cache/MPLUS1Code-wght.ttf     MPLUS1Code-Variable.ttf
+ext    local cache/MPLUS1Code-OFL.txt
+ext    local cache/SKK-JISYO.M

@@ -1,6 +1,7 @@
-! tcjp: urxvt（rxvt.tcz）の日本語表示
-URxvt*font: xft:M PLUS 1p:pixelsize=14
-URxvt*boldFont: xft:M PLUS 1p:pixelsize=14:bold
+! tcjp: urxvt（rxvt.tcz）の日本語表示（等幅の M PLUS 1 Code。無い文字は M PLUS 1p で補う）
+URxvt*font: xft:M PLUS 1 Code:pixelsize=14,xft:M PLUS 1p:pixelsize=14
+URxvt*boldFont: xft:M PLUS 1 Code:pixelsize=14:weight=bold,xft:M PLUS 1p:pixelsize=14:bold
+URxvt*letterSpace: 0
 URxvt*foreground: white
 URxvt*background: black
 URxvt*scrollBar_right: true

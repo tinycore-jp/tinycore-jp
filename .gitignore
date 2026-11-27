@@ -1,3 +1,6 @@
 cache/
 work/
 out/
+out.new/
+out.old/
+out-src/

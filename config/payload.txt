@@ -5,3 +5,6 @@ kmaps               # 日本語106キーボード（kmap=qwerty/jp106）
 mplus-fonts         # FLTKアプリ（Xprogs・flwm）用の日本語ビットマップフォント
 rxvt                # Unicode 対応端末 urxvt
 base-locale         # 本家GUIツールの翻訳（日本語は2014年版。後で tcjp 版に差し替え予定）
+libXinerama         # tcjp-fltk-xft（Xft 版 FLTK）の依存
+cairo               # 同上
+libXrandr           # 同上

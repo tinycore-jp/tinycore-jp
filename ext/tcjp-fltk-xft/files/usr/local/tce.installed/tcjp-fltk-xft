@@ -1,0 +1,11 @@
+#!/bin/sh
+# tcjp-fltk-xft: FLTK 1.3 のライブラリを Xft 対応版に差し替える（読み込み時に root で実行）
+# 本家の GUI ツール（Xprogs）と flwm は libfltk.so.1.3 を使うので、日本語が M PLUS 1p で表示される
+L=/usr/local/lib/libfltk.so.1.3
+N=/usr/local/lib/fltk-xft/libfltk.so.1.3
+if [ -e "$N" ]; then
+	rm -f "$L"
+	ln -s "$N" "$L"
+	ldconfig 2>/dev/null
+fi
+exit 0
