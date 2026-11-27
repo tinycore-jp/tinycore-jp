@@ -36,7 +36,7 @@ while read -r grp kind loc name; do
         fetch "$loc$f" "$C/$grp/$sub/$f"; add "$grp" "$sub/$f" "$loc$f"
       done ;;
     git)
-      sha=$(curl -fsS "https://api.github.com/repos/$loc/commits/HEAD" | grep -m1 '"sha"' | sed 's/.*"sha": *"\([0-9a-f]*\)".*/\1/')
+      sha=$(curl -fsS "https://api.github.com/repos/$loc/commits/HEAD" | grep '"sha"' | sed 's/.*"sha": *"\([0-9a-f]*\)".*/\1/' | sed -n 1p || true)
       [ -n "$sha" ] || { echo "コミットが分かりません: $loc"; exit 1; }
       f="${loc#*/}-${sha:0:12}.tar.gz"
       fetch "https://github.com/$loc/archive/$sha.tar.gz" "$C/$grp/$f"; add "$grp" "$f" "https://github.com/$loc (commit $sha)" ;;
