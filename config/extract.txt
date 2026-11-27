@@ -1,2 +1,3 @@
 # VM の中でファイルを取り出すためだけに取得する本家17.xの拡張（依存は取らない。ISO には入らない）
 fltk-full           # Xft 対応の libfltk.so.1.3 を取り出す（tcjp-fltk-xft）。fltk-full 自体は Mesa(約46MB)を引き込むので使わない
+Xorg-7.7-bin        # bdftopcf を取り出す（tcjp-xfonts-jis）

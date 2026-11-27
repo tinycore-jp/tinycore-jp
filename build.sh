@@ -24,7 +24,7 @@ MIRROR=${MIRROR:-http://tinycorelinux.net}
 BASE=$MIRROR/$TCX/$ARCH
 QEMU=${QEMU:-"/c/Program Files/qemu/qemu-system-i386.exe"}
 VMMEM=${VMMEM:-1024}
-EXTS="tcjp-locale tcjp-fonts tcjp-skk-jisyo tcjp-fltk-xft tcjp-setup"   # 作る順（tcjp-setup が他に依存）
+EXTS="tcjp-locale tcjp-fonts tcjp-skk-jisyo tcjp-fltk-xft tcjp-xfonts-jis tcjp-setup"   # 作る順（tcjp-setup が他に依存）
 ISONAME=TinyCore-$TCVER-ja.iso
 VOLID=TinyCore-ja
 
@@ -96,6 +96,14 @@ C=$WORK/in/ext/tcjp-fonts/files/usr/local/share/fonts/mplus1code; mkdir -p "$C"
 cp "$CACHE/MPLUS1Code-wght.ttf" "$C/MPLUS1Code-Variable.ttf"; cp "$CACHE/MPLUS1Code-OFL.txt" "$C/OFL.txt"
 mkdir -p "$WORK/in/ext/tcjp-skk-jisyo/files/usr/local/share/skk"
 cp "$CACHE/SKK-JISYO.M" "$WORK/in/ext/tcjp-skk-jisyo/files/usr/local/share/skk/"
+# JIS X 0208 のビットマップフォント（X.Org）。VM 内で PCF に変換する（tcjp-xfonts-jis）
+fetch https://www.x.org/releases/individual/font/font-misc-misc-1.1.3.tar.xz "$CACHE/font-misc-misc-1.1.3.tar.xz"
+fetch https://www.x.org/releases/individual/font/font-jis-misc-1.0.4.tar.xz "$CACHE/font-jis-misc-1.0.4.tar.xz"
+J=$WORK/in/ext/tcjp-xfonts-jis/bdf; mkdir -p "$J"
+tar -xJOf "$CACHE/font-misc-misc-1.1.3.tar.xz" font-misc-misc-1.1.3/k14.bdf > "$J/k14.bdf"
+tar -xJOf "$CACHE/font-misc-misc-1.1.3.tar.xz" font-misc-misc-1.1.3/COPYING > "$J/COPYING.font-misc-misc"
+tar -xJOf "$CACHE/font-jis-misc-1.0.4.tar.xz" font-jis-misc-1.0.4/jiskan16.bdf > "$J/jiskan16.bdf"
+tar -xJOf "$CACHE/font-jis-misc-1.0.4.tar.xz" font-jis-misc-1.0.4/COPYING > "$J/COPYING.font-jis-misc"
 
 echo "== 5. 入力ディスクと VM の initrd"
 sed -e "s|@TCVER@|$TCVER|g" -e "s|@TCJPVER@|$TCJPVER|g" -e "s|@BOOTCODES@|$BOOTCODES|g" iso/isolinux.cfg > "$WORK/in/isolinux.cfg"

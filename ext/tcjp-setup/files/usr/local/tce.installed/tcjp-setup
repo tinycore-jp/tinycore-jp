@@ -29,15 +29,6 @@ if [ -f "$FD" ] && [ -e /usr/local/lib/X11/fonts/misc/mplus_r_12.pcf ] && ! grep
 	awk 'NR==1{print;next} $2 ~ /^-misc-fixed-medium-r-.*-iso10646-1$/ {$1="mplus_r_12.pcf"} $2 ~ /^-misc-fixed-bold-r-.*-iso10646-1$/ {$1="mplus_b_12.pcf"} {print}' "$FD" > "$FD.tcjp" && mv -f "$FD.tcjp" "$FD"
 fi
 
-# X の ja_JP.UTF-8 のフォントセット定義（libX11.tcz）は JIS X 0208 のフォントを探すが、
-# Tiny Core には無いので、XIM の変換中の文字（OverTheSpot など）が化ける。
-# en_US.UTF-8 の定義（ISO10646-1 のフォント = M+ ビットマップを使う）に置き換える
-XL=/usr/local/share/X11/locale
-if [ -e "$XL/ja_JP.UTF-8/XLC_LOCALE" ] && [ -f "$XL/en_US.UTF-8/XLC_LOCALE" ] && ! grep -q 'tcjp' "$XL/ja_JP.UTF-8/XLC_LOCALE"; then
-	{ echo "# tcjp: copied from en_US.UTF-8 (ISO10646-1 fontset)"; cat "$XL/en_US.UTF-8/XLC_LOCALE"; } > "$XL/ja_JP.UTF-8/XLC_LOCALE.tcjp" \
-		&& rm -f "$XL/ja_JP.UTF-8/XLC_LOCALE" && mv "$XL/ja_JP.UTF-8/XLC_LOCALE.tcjp" "$XL/ja_JP.UTF-8/XLC_LOCALE"
-fi
-
 # フォントキャッシュ（無くても動くが、最初の表示が遅くなる）
 command -v fc-cache >/dev/null 2>&1 && fc-cache -s >/dev/null 2>&1 &
 exit 0

@@ -14,7 +14,7 @@ LIST=$(mktemp); trap 'rm -f "$LIST"' EXIT     # まとまり<TAB>ファイル<TA
 fetch() { # url dest
   [ -s "$2" ] && return 0
   echo "  download: $1"
-  local i; for i in 1 2 3 4 5 6; do
+  local i; for i in $(seq 1 30); do
     curl -fsSL --retry 3 -C - -o "$2.part" "$1" && { mv "$2.part" "$2"; return 0; }
     echo "  （途切れたので続きから取り直し $i）"; sleep 3
   done

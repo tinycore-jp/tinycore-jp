@@ -1,0 +1,12 @@
+#!/bin/sh
+# tcjp-xfonts-jis: JIS X 0208 のビットマップフォントを X の misc フォントの一覧（fonts.dir）に足す（読み込み時に root で実行）
+# 日本語入力（uim-xim）の変換中の文字は Compound Text（JIS X 0208）で届き、X のコアフォントで描かれるため必要
+FD=/usr/local/lib/X11/fonts/misc/fonts.dir
+ADD=/usr/local/share/tcjp/fonts.dir.jis
+[ -f "$FD" ] && [ -f "$ADD" ] || exit 0
+{ tail -n +2 "$FD"; cat "$ADD"; } | awk '!seen[$0]++' > "$FD.body"
+{ wc -l < "$FD.body" | tr -d ' '; cat "$FD.body"; } > "$FD.tcjp"
+rm -f "$FD.body" "$FD"; mv "$FD.tcjp" "$FD"
+# X が動いていれば読み直させる
+command -v xset >/dev/null 2>&1 && [ -n "$DISPLAY" ] && xset fp rehash 2>/dev/null
+exit 0

@@ -1,0 +1,15 @@
+Title:          tcjp-xfonts-jis.tcz
+Description:    JIS X 0208 bitmap fonts (k14, jiskan16) for X core fonts / XIM
+Version:        @TCJPVER@
+Author:         X.Org Foundation (font-misc-misc 1.1.3, font-jis-misc 1.0.4)
+Original-site:  https://www.x.org/releases/individual/font/
+Copying-policy: Public domain (k14); JIS X 9051-1984, by permission to use (jiskan16)
+Size:           @SIZE@
+Extension_by:   Tiny Core Linux Japanese Edition (tinycore-jp)
+Tags:           Japanese font bitmap PCF JISX0208 XIM uim
+Comments:       Tiny Core has no JIS X 0208 core fonts, so the preedit
+                text of uim-xim (sent as Compound Text) cannot be drawn.
+                Converted from BDF with bdftopcf and added to
+                /usr/local/lib/X11/fonts/misc/fonts.dir on load.
+Change-log:     2026/11/27 first version
+Current:        2026/11/27
