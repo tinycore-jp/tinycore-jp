@@ -1,0 +1,11 @@
+; tcjp: 日本語入力 = SKK
+;   Shift+Space / 半角全角 / Ctrl+J でかな入力、l で英数に戻る
+;   変換したい語は読みを大文字で始める（例: Nihongo → スペースで「日本語」→ Enter で確定）
+(define default-im-name 'skk)
+(define enabled-im-list '(skk direct))
+(define skk-dic-file-name "/usr/local/share/skk/SKK-JISYO.M")
+(define skk-use-candidate-window? #f)
+(define skk-on-key '("<Control>j" "<Control>J" "<Shift> " "zenkaku-hankaku"))
+(define skk-on-key? (make-key-predicate '("<Control>j" "<Control>J" "<Shift> " "zenkaku-hankaku")))
+(define uim-xim-use-xft-font? #t)
+(define uim-xim-xft-font-name "M PLUS 1p")

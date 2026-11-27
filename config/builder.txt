@@ -1,0 +1,6 @@
+# QEMU の中でビルドするときだけ使う本家17.xの拡張（ISOには入らない）
+glibc_apps          # localedef（ja_JP.UTF-8 ロケールの生成）
+glibc_i18n_locale   # ロケールの元データ
+glibc_gconv
+squashfs-tools      # mksquashfs（.tcz の作成）
+mkisofs-tools       # mkisofs（ISO の作成）

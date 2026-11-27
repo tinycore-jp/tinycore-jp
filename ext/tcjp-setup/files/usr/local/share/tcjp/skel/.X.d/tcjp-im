@@ -1,0 +1,5 @@
+# tcjp: X の起動時に ~/.xsession から読み込まれる。日本語入力（uim の XIM サーバ）を起動する
+export XMODIFIERS=@im=uim
+export GTK_IM_MODULE=xim
+export QT_IM_MODULE=xim
+uim-xim >/dev/null 2>&1 &

@@ -1,0 +1,14 @@
+Title:          tcjp-skk-jisyo.tcz
+Description:    SKK dictionary (SKK-JISYO.M) for uim-skk
+Version:        @TCJPVER@
+Author:         SKK Development Team
+Original-site:  https://github.com/skk-dev/dict
+Copying-policy: GPL-2.0-or-later
+Size:           @SIZE@
+Extension_by:   Tiny Core Linux Japanese Edition (tinycore-jp)
+Tags:           Japanese SKK dictionary uim input method
+Comments:       uim.tcz contains the SKK engine but omits dictionaries.
+                This extension installs /usr/local/share/skk/SKK-JISYO.M .
+                tcjp-setup.tcz points uim to this file.
+Change-log:     2026/11/26 first version for 17.x
+Current:        2026/11/26

@@ -1,0 +1,21 @@
+Title:          tcjp-setup.tcz
+Description:    Japanese environment setup for Tiny Core (meta extension)
+Version:        @TCJPVER@
+Author:         Tiny Core Linux Japanese Edition (tinycore-jp)
+Original-site:  @SITE@
+Copying-policy: GPL-2.0
+Size:           @SIZE@
+Extension_by:   Tiny Core Linux Japanese Edition (tinycore-jp)
+Tags:           Japanese locale input method uim SKK font keyboard
+Comments:       Loads Japanese locale, fonts, SKK input (uim) and urxvt,
+                and sets up the user's home on load:
+                  ~/.uim (SKK, Shift+Space or Ctrl+J to start input)
+                  ~/.X.d/tcjp-im (starts uim-xim)
+                  ~/.Xdefaults (URxvt font settings)
+                Existing files are not overwritten.
+                Recommended boot codes:
+                  lang=ja_JP.UTF-8 kmap=qwerty/jp106 tz=JST-9
+                Based on the work of the 2010-2012 tinycore-jp project
+                (OSDN, "tinycore").
+Change-log:     2026/11/26 first version for 17.x
+Current:        2026/11/26

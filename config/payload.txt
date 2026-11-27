@@ -1,0 +1,7 @@
+# 日本語版ISOに追加する本家17.xの拡張（依存は自動で解決。TinyCore-17.1.iso の cde に既にあるものは足さない）
+uim                 # 日本語入力（SKK の変換機能入り。辞書は tcjp-skk-jisyo）
+glibc_gconv         # uim-skk が辞書（EUC-JP）を読むのに必要
+kmaps               # 日本語106キーボード（kmap=qwerty/jp106）
+mplus-fonts         # FLTKアプリ（Xprogs・flwm）用の日本語ビットマップフォント
+rxvt                # Unicode 対応端末 urxvt
+base-locale         # 本家GUIツールの翻訳（日本語は2014年版。後で tcjp 版に差し替え予定）

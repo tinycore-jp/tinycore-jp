@@ -1,0 +1,14 @@
+Title:          tcjp-fonts.tcz
+Description:    Japanese TrueType font (M PLUS 1p) and fontconfig setting
+Version:        @TCJPVER@
+Author:         M+ FONTS PROJECT (Coji Morishita)
+Original-site:  https://github.com/google/fonts/tree/main/ofl/mplus1p
+Copying-policy: SIL Open Font License 1.1
+Size:           @SIZE@
+Extension_by:   Tiny Core Linux Japanese Edition (tinycore-jp)
+Tags:           Japanese font TTF M+ fontconfig
+Comments:       Makes "M PLUS 1p" the preferred font for sans-serif,
+                serif and monospace in Xft applications.
+                (The 2012 tinycore-jp project also used M+ fonts.)
+Change-log:     2026/11/26 first version for 17.x
+Current:        2026/11/26

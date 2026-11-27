@@ -1,0 +1,9 @@
+! tcjp: urxvt（rxvt.tcz）の日本語表示
+URxvt*font: xft:M PLUS 1p:pixelsize=14
+URxvt*boldFont: xft:M PLUS 1p:pixelsize=14:bold
+URxvt*foreground: white
+URxvt*background: black
+URxvt*scrollBar_right: true
+URxvt*saveLines: 1000
+URxvt*inputMethod: uim
+URxvt*preeditType: OverTheSpot
