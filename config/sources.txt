@@ -83,3 +83,6 @@ ext    local cache/MPLUS1p-OFL.txt
 ext    local cache/MPLUS1Code-wght.ttf     MPLUS1Code-Variable.ttf
 ext    local cache/MPLUS1Code-OFL.txt
 ext    local cache/SKK-JISYO.M
+ext    local cache/font-misc-misc-1.1.3.tar.xz                         # k14（tcjp-xfonts-jis）
+ext    local cache/font-jis-misc-1.0.4.tar.xz                          # jiskan16（tcjp-xfonts-jis）
+# tcjp-fltk-xft の libfltk.so.1.3 は fltk-1.3 と同じソース（上の 16.x tcz/src/fltk-1.3）

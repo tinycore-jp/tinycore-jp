@@ -16,7 +16,7 @@ VM 内では、所有者を root に、ディレクトリを 755、ファイル�
 
 新しい拡張を足すときは、`build.sh` の `EXTS`（作る順）に名前を追加します。
 
-## 4つの拡張（0.1-alpha）
+## 6つの拡張（0.1-alpha）
 
 ### tcjp-locale.tcz（約290KB）
 glibc の日本語ロケール ja_JP.UTF-8。本家の `getlocale.tcz` と同じ材料で作ります。
@@ -34,16 +34,25 @@ SKK 辞書 SKK-JISYO.M（GPL-2.0-or-later、skk-dev/dict）。
 本家の `uim.tcz` には SKK の変換機能（`libuim-skk.so`）が入っていますが、辞書は入っていません。
 - 中身：`/usr/local/share/skk/SKK-JISYO.M`
 
+### tcjp-fltk-xft.tcz（約620KB）
+本家 `fltk-1.3.tcz` は Xft なしのビルドで、本家の GUI ツール（Xprogs）と flwm が日本語を「□」で表示してしまう。
+本家 `fltk-full.tcz`（Xft 対応だが Mesa 約46MB を引き込む）から `libfltk.so.1.3` だけを VM 内で取り出し、`/usr/local/lib/fltk-xft/` に置く。
+読み込み時スクリプトが `/usr/local/lib/libfltk.so.1.3` をそれに差し替えて `ldconfig`。依存：fltk-1.3、libXft、libXinerama、libXcursor、libXrandr、cairo、libjpeg-turbo、libpng
+
+### tcjp-xfonts-jis.tcz（約380KB）
+JIS X 0208 のビットマップフォント（X.Org の `k14`＝14px・パブリックドメイン、`jiskan16`＝16px）。
+uim-xim は変換中の文字を Compound Text（JIS X 0208）で送り、受け取る側は X のコアフォントで描くため、JIS X 0208 のフォントが無いと化ける。
+VM 内で本家 `Xorg-7.7-bin.tcz` から取り出した `bdftopcf` で PCF に変換し、読み込み時に `/usr/local/lib/X11/fonts/misc/fonts.dir` に足す。
+
 ### tcjp-setup.tcz（約4KB）
 まとめ役。依存で次を読み込みます。
-`tcjp-locale` `tcjp-fonts` `tcjp-skk-jisyo` `uim` `glibc_gconv`（辞書の EUC-JP を読むため） `kmaps` `mplus-fonts` `rxvt` `base-locale`
+`tcjp-locale` `tcjp-fonts` `tcjp-skk-jisyo` `tcjp-fltk-xft` `tcjp-xfonts-jis` `uim` `glibc_gconv`（辞書の EUC-JP を読むため） `kmaps` `mplus-fonts` `rxvt` `base-locale`
 
 読み込み時スクリプト `/usr/local/tce.installed/tcjp-setup`（root で実行）：
 1. ホームに `~/.uim`（SKK の設定）と `~/.X.d/tcjp-im`（X 起動時に `uim-xim` を起動）を置く。**既にあるファイルは上書きしない**
 2. `~/.Xdefaults` に URxvt の設定（M PLUS 1 Code、uim）が無ければ追記
 3. FLTK アプリ（本家の Xprogs・flwm は Xft なし）のために、X の `fonts.dir` の Unicode「misc-fixed」を M+ ビットマップ（`mplus-fonts.tcz`、漢字あり）に差し替える
-4. X の `ja_JP.UTF-8/XLC_LOCALE`（libX11.tcz。JIS X 0208 のフォントを探すが Tiny Core には無く、XIM の変換中の文字が化ける）を `en_US.UTF-8` のもの（ISO10646-1 のフォントを使う）に置き換える
-5. `fc-cache` をバックグラウンドで実行
+4. `fc-cache` をバックグラウンドで実行
 
 言語は変えません（ブートオプション `lang=` で決めます）。本家 TinyCore に後から入れるときは：
 
