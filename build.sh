@@ -18,7 +18,7 @@ TCVER=17.1                 # 本家のリリース
 TCX=17.x
 ARCH=x86
 TCJPVER=${TCJPVER:-0.1-alpha}
-BOOTCODES="lang=ja_JP.UTF-8 kmap=qwerty/jp106 tz=JST-9 noutc"
+BOOTCODES="lang=ja_JP.UTF-8 kmap=qwerty/jp106 tz=JST-9 noutc desktop=flwm_topside"
 SITE=${SITE:-"https://github.com/tinycore-jp/tinycore-jp"}
 MIRROR=${MIRROR:-http://tinycorelinux.net}
 BASE=$MIRROR/$TCX/$ARCH

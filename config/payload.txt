@@ -8,3 +8,4 @@ base-locale         # 本家GUIツールの翻訳（日本語は2014年版。後
 libXinerama         # tcjp-fltk-xft（Xft 版 FLTK）の依存
 cairo               # 同上
 libXrandr           # 同上
+flwm_topside        # 題名を上に横書きで描く flwm（本家 flwm は Xft なしの縦書き用コードで日本語の題名が化ける）
