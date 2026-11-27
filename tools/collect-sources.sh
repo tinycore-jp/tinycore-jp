@@ -71,6 +71,8 @@ for grp in kernel core ext; do
   done < "$LIST"
   echo >> "$S"
 done
+# 注記（見つからないソース・版を推定したものなど）
+[ -f config/sources-notes.md ] && { tr -d '\r' < config/sources-notes.md; echo; } >> "$S"
 for grp in kernel core ext; do
   grep -q "^$grp	" "$LIST" || continue
   T=tinycore-jp-$TCJPVER-src-$grp.tar

@@ -26,6 +26,10 @@ for c in "udevadm --version" "sudo -V" "zsync -V" "pccardctl -V" "bcrypt -v" "bu
 	echo "\$ $c: $($c 2>&1 | head -1)"
 done
 
+step "Xlibs.tcz の部品の版（ソース一覧の確認用）"
+rm -rf /tmp/xlibs
+unsquashfs -n -d /tmp/xlibs "$J/iso/cde/optional/Xlibs.tcz" usr/local/share/Xlibs >/dev/null 2>&1 && cat /tmp/xlibs/usr/local/share/Xlibs/versions || echo "(versions が読めません)"
+
 step "tcjp 拡張を作る: $EXTS"
 for n in $EXTS; do
 	E=$J/ext/$n
