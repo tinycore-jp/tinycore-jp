@@ -1,0 +1,15 @@
+mnttool: make the "Refresh" button label translatable
+
+The label is set with a plain string, so it is not in tinycore.pot and
+stays English in every language. Wrap it with gettext() like the other
+labels of fltk_projects.
+
+--- a/mnttool/mnttool.cxx
++++ b/mnttool/mnttool.cxx
+@@ -74,7 +74,7 @@
+   Fl_Button* btnRefresh;
+   btnRefresh = new Fl_Button(0,0,wotbp,25);
+-  btnRefresh->label("Refresh");
++  btnRefresh->label(gettext("Refresh"));
+   btnRefresh->callback((Fl_Callback*)btnRefreshCallback);
+   pack->add(btnRefresh);
