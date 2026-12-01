@@ -55,4 +55,6 @@ tc.swp in k bytes:	tc.swp (KB):
 Device:	装置:
 Backup Restore and Lists Maintenance	バックアップ・復元
 Use DHCP Broadcast?	DHCP を使う
-Min:	分：
+Min:	分:
+Hour:	時:
+Preview	表示

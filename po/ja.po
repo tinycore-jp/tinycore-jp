@@ -466,7 +466,7 @@ msgstr "横グラデ"
 
 #: ../datetool/datetool.cxx:154
 msgid "Hour:"
-msgstr "時："
+msgstr "時:"
 
 #: ../network/network.cxx:188
 msgid "IP Address"
@@ -621,7 +621,7 @@ msgstr "Micro Core"
 
 #: ../datetool/datetool.cxx:162
 msgid "Min:"
-msgstr "分："
+msgstr "分:"
 
 #: ../mirrorpicker/mirrorpicker.cxx:29
 msgid "Mirror picker"
@@ -740,7 +740,7 @@ msgstr "場所"
 
 #: ../wallpaper/wallpaper.cxx:225
 msgid "Preview"
-msgstr "プレビュー"
+msgstr "表示"
 
 #: ../tc-grub4dos/tc-grub4dos.cxx:339 ../tc-install/tc-install.cxx:660
 msgid "Proceed"
