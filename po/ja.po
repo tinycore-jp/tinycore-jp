@@ -144,7 +144,7 @@ msgstr "バックアップ:"
 
 #: ../filetool/filetool.cxx:290
 msgid "Backup Restore and Lists Maintenance"
-msgstr "バックアップの復旧・一覧メンテナンス"
+msgstr "バックアップ・復元"
 
 #: ../cpanel/cpanel.cxx:38
 msgid "Backup/Restore"
@@ -306,11 +306,11 @@ msgstr "依存"
 
 #: ../filetool/filetool.cxx:291
 msgid "Device:"
-msgstr "デバイス:"
+msgstr "装置:"
 
 #: ../wallpaper/wallpaper.cxx:277
 msgid "Diagonal Gradient"
-msgstr "斜めのグラデーション"
+msgstr "斜めグラデ"
 
 #: ../filetool/filetool.cxx:282
 msgid "Directory"
@@ -462,7 +462,7 @@ msgstr "Go"
 
 #: ../wallpaper/wallpaper.cxx:271
 msgid "Horizontal Gradient"
-msgstr "横方向のグラデーション"
+msgstr "横グラデ"
 
 #: ../datetool/datetool.cxx:154
 msgid "Hour:"
@@ -621,7 +621,7 @@ msgstr "Micro Core"
 
 #: ../datetool/datetool.cxx:162
 msgid "Min:"
-msgstr "最小:"
+msgstr "分："
 
 #: ../mirrorpicker/mirrorpicker.cxx:29
 msgid "Mirror picker"
@@ -1022,7 +1022,7 @@ msgstr "アップデート"
 
 #: ../network/network.cxx:170
 msgid "Use DHCP Broadcast?"
-msgstr "DHCPブロードキャストを使う"
+msgstr "DHCP を使う"
 
 #: ../tc-install/tc-install.cxx:489
 msgid "Use for frugal hard drive installations"
@@ -1042,7 +1042,7 @@ msgstr "ユーティリティ"
 
 #: ../wallpaper/wallpaper.cxx:265
 msgid "Vertical Gradient"
-msgstr "縦方向のグラデーション"
+msgstr "縦グラデ"
 
 #: ../cpanel/cpanel.cxx:69 ../wallpaper/wallpaper.cxx:224
 msgid "Wallpaper"
@@ -1178,7 +1178,7 @@ msgstr "tc-wbarconf"
 
 #: ../swapfile/swapfile.cxx:67
 msgid "tc.swp in k bytes:"
-msgstr "tc.swp (キロバイト):"
+msgstr "tc.swp (KB):"
 
 #: ../cpanel/cpanel.cxx:65
 msgid "tcWbarConf"

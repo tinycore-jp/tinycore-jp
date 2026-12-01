@@ -46,3 +46,13 @@ Use for pendrives.   Drive will be formatted into two FAT partitions	USB メモ�
 Use for pendrives.   Your BIOS must support USB-HDD booting	USB メモリ用。BIOS が USB-HDD 起動に対応している必要があります
 Whole Disk	ディスク全体
 Mouse Speed	速度
+#
+# --- 0.1.1-alpha の検証（デバッガー）で見つかったもの ---
+Vertical Gradient	縦グラデ
+Horizontal Gradient	横グラデ
+Diagonal Gradient	斜めグラデ
+tc.swp in k bytes:	tc.swp (KB):
+Device:	装置:
+Backup Restore and Lists Maintenance	バックアップ・復元
+Use DHCP Broadcast?	DHCP を使う
+Min:	分：
