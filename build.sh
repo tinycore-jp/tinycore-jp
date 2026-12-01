@@ -17,7 +17,7 @@ cd "$(dirname "$0")"
 TCVER=17.1                 # 本家のリリース
 TCX=17.x
 ARCH=x86
-TCJPVER=${TCJPVER:-0.1-alpha}
+TCJPVER=${TCJPVER:-0.1.1-alpha}
 BOOTCODES="lang=ja_JP.UTF-8 kmap=qwerty/jp106 tz=JST-9 noutc desktop=flwm_topside"
 SITE=${SITE:-"https://github.com/tinycore-jp/tinycore-jp"}
 MIRROR=${MIRROR:-http://tinycorelinux.net}
@@ -94,6 +94,9 @@ F=$WORK/in/ext/tcjp-fonts/files/usr/local/share/fonts/mplus1p; mkdir -p "$F"
 cp "$CACHE/MPLUS1p-Regular.ttf" "$CACHE/MPLUS1p-Bold.ttf" "$F/"; cp "$CACHE/MPLUS1p-OFL.txt" "$F/OFL.txt"
 C=$WORK/in/ext/tcjp-fonts/files/usr/local/share/fonts/mplus1code; mkdir -p "$C"
 cp "$CACHE/MPLUS1Code-wght.ttf" "$C/MPLUS1Code-Variable.ttf"; cp "$CACHE/MPLUS1Code-OFL.txt" "$C/OFL.txt"
+# 本家 GUI ツールの日本語訳（po/ja.po、tcjp で短くしたもの）を .mo にして tcjp-locale に入れる
+M=$WORK/in/ext/tcjp-locale/files/usr/local/share/tcjp/locale/ja/LC_MESSAGES; mkdir -p "$M"
+perl tools/po2mo.pl po/ja.po "$M/tinycore.mo"
 mkdir -p "$WORK/in/ext/tcjp-skk-jisyo/files/usr/local/share/skk"
 cp "$CACHE/SKK-JISYO.M" "$WORK/in/ext/tcjp-skk-jisyo/files/usr/local/share/skk/"
 # JIS X 0208 のビットマップフォント（X.Org）。VM 内で PCF に変換する（tcjp-xfonts-jis）

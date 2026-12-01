@@ -3,7 +3,7 @@ Description:    Japanese locale (ja_JP.UTF-8) for glibc
 Version:        @TCVER@-@TCJPVER@
 Author:         GNU C Library contributors
 Original-site:  https://www.gnu.org/software/libc/
-Copying-policy: LGPL-2.1
+Copying-policy: LGPL-2.1 (locale data), BSD (GUI translation)
 Size:           @SIZE@
 Extension_by:   Tiny Core Linux Japanese Edition (tinycore-jp)
 Tags:           Japanese locale ja_JP UTF-8
@@ -12,5 +12,9 @@ Comments:       Generated with localedef -i ja_JP -f UTF-8 from
                 lang=ja_JP.UTF-8 .
                 Successor of locale-ja.tcz by the 2010-2012
                 tinycore-jp project (OSDN).
+                Also contains a Japanese translation of the Tiny Core
+                GUI tools (tinycore.mo) with shorter labels that fit
+                the buttons; it replaces the one from base-locale.tcz.
 Change-log:     2026/11/26 first version for 17.x
-Current:        2026/11/26
+                2026/12/01 tcjp translation of the GUI tools
+Current:        2026/12/01

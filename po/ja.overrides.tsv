@@ -1,0 +1,48 @@
+# tcjp による ja.po の変更（本家 fltk_projects/translations/ja.po に対して）
+# 書式: msgid<TAB>新しい訳（msgstr）。訳を空にすると英語のまま表示される
+# tools/po-apply.pl が po/ja.upstream.po に当てて po/ja.po を作る
+#
+# --- ボタンなどからはみ出していた訳を短くする（tools/pofit.pl で確認） ---
+Backup/Restore	保存・復元
+Swapfile Tool	スワップ設定
+&Cancel	取消(&C)
+Shutdown	電源オフ
+Exit to Prompt	コンソールへ
+Backup Options:	バックアップ:
+&Format	初期化(&F)
+&Make Image	吸出し(&M)
+&Apply Image	書込み(&A)
+&Apply	適用
+&Exit	終了
+Go	Go
+Set	Set
+Icon Size	アイコン寸法
+Wbar Icon Size	アイコン寸法
+Swapfile	スワップ
+#
+# --- 本家で訳が空だったもの ---
+Diagonal Gradient	斜めのグラデーション
+Dry Run	試しに実行
+Enter Spaces Separated Options From Examples Above	上の例からオプションを空白で区切って入力
+Existing Partition	既存のパーティション
+Exit Dependencies Mode	依存関係モードを終了
+Exit Dependency Check	依存関係の確認を終了
+Fetch Missing Dependencies	足りない依存を取得
+Load App Locally	ローカルから読み込む
+Mark Partition Active (bootable)	パーティションを起動可能にする
+Mirror picker	ミラーの選択
+Missing Dependencies Reporting	足りない依存の一覧
+Navigate to and Select Starter Pack to load.	読み込むスターターパックを選んでください。
+No formatting, use existing.	フォーマットせず、そのまま使う。
+Optionally Enter Additional Unique Options from above:	必要なら上のオプションを追加で入力:
+Provides	提供するもの
+Select PDF File to view with mupdf: 	mupdf で表示する PDF を選択:
+Select Target Disk	インストール先のディスク
+Selective Copy Install to File System	ファイルシステムへ選んでコピー
+The fastest mirror was %.*s. Press ok to set it as your mirror.	いちばん速いミラーは %.*s でした。OK を押すとこのミラーに設定します。
+Toggle Default Install to File System Flag	ファイルシステムへの標準インストールの切替え
+Try to finish download	続きをダウンロード
+Use for pendrives.   Drive will be formatted into two FAT partitions	USB メモリ用。2つの FAT パーティションにフォーマットします
+Use for pendrives.   Your BIOS must support USB-HDD booting	USB メモリ用。BIOS が USB-HDD 起動に対応している必要があります
+Whole Disk	ディスク全体
+Mouse Speed	速度

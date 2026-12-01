@@ -22,6 +22,7 @@ VM 内では、所有者を root に、ディレクトリを 755、ファイル�
 glibc の日本語ロケール ja_JP.UTF-8。本家の `getlocale.tcz` と同じ材料で作ります。
 - `build.sh`：`glibc_i18n_locale` の `charmaps/UTF-8.gz` を展開し、`glibc_apps` の `localedef -c -i ja_JP -f UTF-8` で `$PKG/usr/lib/locale/ja_JP.UTF-8/` に出力。`ja_JP.utf8` はそこへのシンボリックリンク
 - 使い方：ブートオプション `lang=ja_JP.UTF-8`
+- 本家 GUI ツールの日本語訳 `tinycore.mo` も入れる（`po/ja.po` から `tools/po2mo.pl` で作る。ボタンに収まるよう短くした tcjp 版）。読み込み時スクリプトが `/usr/local/share/locale/ja/LC_MESSAGES/tinycore.mo` を本家 base-locale のものから tcjp 版に付け替える
 
 ### tcjp-fonts.tcz（約4MB）
 日本語 TrueType フォント M PLUS 1p（Regular / Bold）と等幅の M PLUS 1 Code（可変フォント）、fontconfig 設定。どちらも SIL OFL 1.1。

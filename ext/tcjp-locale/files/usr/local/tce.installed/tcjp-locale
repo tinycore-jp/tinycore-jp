@@ -1,0 +1,11 @@
+#!/bin/sh
+# tcjp-locale: 本家 GUI ツールの日本語訳を tcjp 版（ボタンに収まる短い訳）に差し替える（読み込み時に root で実行）
+# 本家 base-locale.tcz の tinycore.mo より優先させるため、シンボリックリンクを付け替える
+D=/usr/local/share/locale/ja/LC_MESSAGES
+N=/usr/local/share/tcjp/locale/ja/LC_MESSAGES/tinycore.mo
+if [ -f "$N" ]; then
+	mkdir -p "$D"
+	rm -f "$D/tinycore.mo"
+	ln -s "$N" "$D/tinycore.mo"
+fi
+exit 0

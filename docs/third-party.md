@@ -34,5 +34,6 @@ The ISO contains upstream Tiny Core Linux 17.1 plus the components below.
 ## このリポジトリのファイル / Files in this repository
 - すべて GPL-2.0（[LICENSE](../LICENSE)）。
 - `tools/isoread.pl` は、このプロジェクトのメンバーの個人用ビルドから流用したもので、同じく GPL-2.0 で公開します。
-- 旧プロジェクト（OSDN tinycore-jp 4.5.2）のファイルは、0.1-alpha の時点ではこのリポジトリに入れていません。
-  本家 GUI の翻訳 `ja.po` を更新して入れるときは、出どころ（Launchpad の tctools 翻訳。翻訳者 hatochan さんほか）とライセンスをここに追記します。
+- `po/ja.upstream.po`：本家 GUI ツールの日本語訳（fltk_projects の translations/ja.po）。Launchpad の tctools 翻訳から書き出されたもの（翻訳者 hatochan さん、BALLOON a.k.a. Fu-sen. さんほか）。Launchpad の訳は BSD ライセンス。
+- `po/ja.overrides.tsv`・`po/ja.po`：tcjp が短くした訳と追加した訳（BSD）。tcjp-locale.tcz に tinycore.mo として入る。詳しくは [po/README.md](../po/README.md)
+- 旧プロジェクト（OSDN tinycore-jp 4.5.2）のファイルそのものは入れていません。

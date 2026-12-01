@@ -15,3 +15,7 @@
 - 本家 GUI ツール（Xprogs）は fltk_projects、Xvesa は tinyx、tc-config などのスクリプトは Core-scripts（いずれも github.com/tinycorelinux）です。
 - `mplus-fonts.tcz` の本家のソースは、旧プロジェクト（OSDN tinycore-jp）の `tinycore-ja-source-4.5.2.tar.gz` です。
 - `tcjp-fltk-xft.tcz` の `libfltk.so.1.3` は本家 `fltk-full.tcz` から取り出したもので、ソースは fltk-1.3（1.3.11）と同じです。
+
+### 本家 GUI の日本語訳 / Japanese translation of the GUI tools
+- `tcjp-locale.tcz` の `tinycore.mo` の元は、このプロジェクトのリポジトリの `po/ja.po` です（本家 fltk_projects の translations/ja.po に tcjp が手を入れたもの。Launchpad 由来の訳で BSD ライセンス）。
+- The `tinycore.mo` in `tcjp-locale.tcz` is built from `po/ja.po` in our repository (based on translations/ja.po of fltk_projects, Launchpad translations under the BSD license).
